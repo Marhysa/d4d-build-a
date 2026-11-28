@@ -10,6 +10,96 @@
   <link rel="stylesheet" href="dist/styles.css">
 </head>
 <body class="min-h-screen bg-surface font-body text-ink antialiased">
-  <!-- Screen 2: Tool detail. Build this screen against SPEC.md. -->
+  <header class="border-b border-border bg-surface-raised">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-md py-md">
+      <a class="font-display text-lg font-semibold text-ink" href="index.html">Sixth Ward Tool Library</a>
+      <a class="text-base font-medium text-accent underline-offset-4 hover:text-accent-hover hover:underline" href="index.html">Catalog</a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-md py-xl">
+    <a class="mb-lg inline-flex text-sm font-medium text-accent underline-offset-4 hover:text-accent-hover hover:underline" href="index.html">Back to catalog</a>
+    <p id="tool-error" class="hidden text-base text-status-repair" role="alert"></p>
+    <article id="tool-detail" class="hidden overflow-hidden rounded-card border border-border bg-surface-raised">
+      <div class="grid grid-cols-1 lg:grid-cols-2">
+        <div class="flex min-h-64 items-center justify-center bg-surface p-xl lg:min-h-[480px]">
+          <img id="tool-icon" class="h-40 w-40" width="160" height="160" alt="">
+        </div>
+        <div class="flex flex-col items-start p-lg lg:justify-center lg:p-xl">
+          <p id="tool-category" class="mb-sm text-sm text-ink-muted"></p>
+          <h1 id="tool-name" class="mb-md font-display text-xl font-semibold text-ink"></h1>
+          <span id="tool-availability" class="mb-md rounded-full px-sm py-xs text-sm font-medium"></span>
+          <p id="tool-summary" class="mb-lg text-base text-ink"></p>
+          <p id="tool-due-back" class="mb-lg hidden text-sm text-ink-muted"></p>
+          <p id="tool-repair-note" class="mb-lg hidden text-sm text-status-repair">This tool is out for repair.</p>
+          <button id="tool-action" class="rounded-sm bg-accent px-md py-sm text-base font-medium text-accent-ink transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:bg-disabled disabled:text-disabled-ink" type="button"></button>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const availabilityDetails = {
+      available: { label: "Available", badge: "bg-status-available-bg text-status-available", action: "Place hold" },
+      checked_out: { label: "Checked out", badge: "bg-status-out-bg text-status-out", action: "Join waitlist" },
+      repair: { label: "Out for repair", badge: "bg-status-repair-bg text-status-repair", action: "Unavailable" }
+    };
+
+    async function renderToolDetail() {
+      const error = document.querySelector("#tool-error");
+      const detail = document.querySelector("#tool-detail");
+      const toolId = new URLSearchParams(window.location.search).get("id");
+
+      try {
+        const response = await fetch("data/tools.json");
+        if (!response.ok) throw new Error("Tool data could not be loaded");
+        const data = await response.json();
+        const tool = data.tools.find((item) => item.id === toolId && item.availability !== "retired");
+        if (!tool) throw new Error("This tool could not be found.");
+
+        const category = data.categories.find((item) => item.id === tool.category);
+        const availability = availabilityDetails[tool.availability];
+        if (!availability) throw new Error("This tool could not be found.");
+
+        document.title = `${tool.name} | Sixth Ward Tool Library`;
+        const icon = document.querySelector("#tool-icon");
+        icon.src = `images/${encodeURIComponent(tool.category)}.svg`;
+        icon.alt = `${category?.label ?? tool.category} icon`;
+        document.querySelector("#tool-category").textContent = category?.label ?? tool.category;
+        document.querySelector("#tool-name").textContent = tool.name;
+        document.querySelector("#tool-summary").textContent = tool.summary;
+
+        const badge = document.querySelector("#tool-availability");
+        badge.textContent = availability.label;
+        badge.classList.add(...availability.badge.split(" "));
+
+        const dueBack = document.querySelector("#tool-due-back");
+        if (tool.availability === "checked_out" && tool.due_back) {
+          const [year, month, day] = tool.due_back.split("-").map(Number);
+          const date = new Date(year, month - 1, day);
+          dueBack.textContent = `Due back ${date.toLocaleDateString("en-US", { month: "long", day: "numeric" })}.`;
+          dueBack.classList.remove("hidden");
+        }
+
+        const action = document.querySelector("#tool-action");
+        action.textContent = availability.action;
+        if (tool.availability === "repair") {
+          action.disabled = true;
+          document.querySelector("#tool-repair-note").classList.remove("hidden");
+        } else {
+          action.addEventListener("click", () => {
+            window.location.href = `confirmation.html?id=${encodeURIComponent(tool.id)}`;
+          });
+        }
+
+        detail.classList.remove("hidden");
+      } catch (reason) {
+        error.textContent = reason.message || "The tool could not be loaded.";
+        error.classList.remove("hidden");
+      }
+    }
+
+    renderToolDetail();
+  </script>
 </body>
 </html>

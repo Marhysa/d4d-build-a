@@ -36,6 +36,8 @@
     --color-accent: #1d4f4a;
     --color-accent-hover: #16403c;
     --color-accent-ink: #ffffff;
+    --color-disabled: #e4dfd5;
+    --color-disabled-ink: #8a857d;
     --color-focus: #1d4f4a;
     --color-status-available: #2f6b3f;
     --color-status-available-bg: #e9f1eb;
@@ -245,12 +247,18 @@
   .hidden {
     display: none;
   }
+  .inline-flex {
+    display: inline-flex;
+  }
   .size-md {
     width: var(--spacing-md);
     height: var(--spacing-md);
   }
   .h-16 {
     height: calc(var(--spacing) * 16);
+  }
+  .h-40 {
+    height: calc(var(--spacing) * 40);
   }
   .h-\[48px\] {
     height: 48px;
@@ -264,11 +272,17 @@
   .min-h-0 {
     min-height: 0px;
   }
+  .min-h-64 {
+    min-height: calc(var(--spacing) * 64);
+  }
   .min-h-screen {
     min-height: 100vh;
   }
   .w-16 {
     width: calc(var(--spacing) * 16);
+  }
+  .w-40 {
+    width: calc(var(--spacing) * 40);
   }
   .w-\[240px\] {
     width: 240px;
@@ -305,6 +319,9 @@
   }
   .items-end {
     align-items: flex-end;
+  }
+  .items-start {
+    align-items: flex-start;
   }
   .justify-between {
     justify-content: space-between;
@@ -383,6 +400,9 @@
   .p-lg {
     padding: var(--spacing-lg);
   }
+  .p-xl {
+    padding: var(--spacing-xl);
+  }
   .px-md {
     padding-inline: var(--spacing-md);
   }
@@ -394,6 +414,9 @@
   }
   .py-lg {
     padding-block: var(--spacing-lg);
+  }
+  .py-md {
+    padding-block: var(--spacing-md);
   }
   .py-sm {
     padding-block: var(--spacing-sm);
@@ -501,15 +524,36 @@
       text-decoration-line: underline;
     }
   }
+  .disabled\:cursor-not-allowed:disabled {
+    cursor: not-allowed;
+  }
+  .disabled\:bg-disabled:disabled {
+    background-color: var(--color-disabled);
+  }
+  .disabled\:text-disabled-ink:disabled {
+    color: var(--color-disabled-ink);
+  }
   @media (width >= 64rem) {
+    .lg\:min-h-\[480px\] {
+      min-height: 480px;
+    }
+    .lg\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     .lg\:grid-cols-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .lg\:grid-cols-\[repeat\(3\,320px\)\] {
       grid-template-columns: repeat(3,320px);
     }
+    .lg\:justify-center {
+      justify-content: center;
+    }
     .lg\:justify-start {
       justify-content: flex-start;
+    }
+    .lg\:p-xl {
+      padding: var(--spacing-xl);
     }
   }
 }
