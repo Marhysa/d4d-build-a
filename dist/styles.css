@@ -315,8 +315,14 @@
   .gap-xs {
     gap: var(--spacing-xs);
   }
+  .gap-x-lg {
+    column-gap: var(--spacing-lg);
+  }
   .gap-x-md {
     column-gap: var(--spacing-md);
+  }
+  .gap-y-lg {
+    row-gap: var(--spacing-lg);
   }
   .gap-y-md {
     row-gap: var(--spacing-md);
@@ -382,6 +388,9 @@
   }
   .py-lg {
     padding-block: var(--spacing-lg);
+  }
+  .py-md {
+    padding-block: var(--spacing-md);
   }
   .py-sm {
     padding-block: var(--spacing-sm);
