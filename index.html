@@ -41,7 +41,7 @@
         <p class="mb-md text-base text-ink">No tools match these filters.</p>
         <button id="clear-filters" class="rounded-sm bg-accent px-md py-sm text-sm font-medium text-accent-ink transition-colors hover:bg-accent-hover" type="button">Clear filters</button>
       </div>
-      <div id="tool-grid" class="grid grid-cols-1 gap-x-lg gap-y-lg lg:grid-cols-3" aria-label="Tools"></div>
+      <div id="tool-grid" class="grid grid-cols-[minmax(0,320px)] justify-center gap-x-lg gap-y-lg auto-rows-[386px] lg:grid-cols-[repeat(3,320px)] lg:justify-start" aria-label="Tools"></div>
       <p id="load-error" class="mt-lg hidden text-sm text-status-repair" role="alert">The catalog could not be loaded. Please try again.</p>
     </section>
   </main>
@@ -93,7 +93,7 @@
           const availability = availabilityDetails[tool.availability];
           const card = document.createElement("a");
           card.href = `tool.html?id=${encodeURIComponent(tool.id)}`;
-          card.className = "flex h-[386px] w-[320px] flex-col overflow-hidden rounded-card border border-border bg-surface-raised p-0 font-body transition-colors hover:border-accent-hover";
+          card.className = "flex h-[386px] w-full max-w-[320px] flex-col overflow-hidden rounded-card border border-border bg-surface-raised p-0 font-body transition-colors hover:border-accent-hover";
 
           const top = document.createElement("div");
           top.className = "flex min-h-0 w-full flex-1 items-center justify-center bg-surface";
