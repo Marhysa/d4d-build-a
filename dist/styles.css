@@ -338,6 +338,11 @@
   .gap-xs {
     gap: var(--spacing-xs);
   }
+  :where(.space-y-sm > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(var(--spacing-sm) * var(--tw-space-y-reverse));
+    margin-block-end: calc(var(--spacing-sm) * calc(1 - var(--tw-space-y-reverse)));
+  }
   .gap-x-lg {
     column-gap: var(--spacing-lg);
   }
@@ -563,6 +568,11 @@
     outline-offset: 2px;
   }
 }
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
 @property --tw-border-style {
   syntax: "*";
   inherits: false;
@@ -628,6 +638,7 @@
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
+      --tw-space-y-reverse: 0;
       --tw-border-style: solid;
       --tw-font-weight: initial;
       --tw-blur: initial;

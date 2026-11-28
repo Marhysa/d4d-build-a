@@ -30,6 +30,7 @@
           <h1 id="tool-name" class="mb-md font-display text-xl font-semibold text-ink"></h1>
           <span id="tool-availability" class="mb-md rounded-full px-sm py-xs text-sm font-medium"></span>
           <p id="tool-summary" class="mb-lg text-base text-ink"></p>
+          <ul id="tool-access-flags" class="mb-lg hidden space-y-sm text-base text-ink"></ul>
           <p id="tool-due-back" class="mb-lg hidden text-sm text-ink-muted"></p>
           <p id="tool-repair-note" class="mb-lg hidden text-sm text-status-repair">This tool is out for repair.</p>
           <button id="tool-action" class="rounded-sm bg-accent px-md py-sm text-base font-medium text-accent-ink transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:bg-disabled disabled:text-disabled-ink" type="button"></button>
@@ -68,6 +69,18 @@
         document.querySelector("#tool-category").textContent = category?.label ?? tool.category;
         document.querySelector("#tool-name").textContent = tool.name;
         document.querySelector("#tool-summary").textContent = tool.summary;
+
+        const accessFlags = [];
+        if (tool.members_only) accessFlags.push("Sixth Ward membership is required to borrow this tool.");
+        if (tool.requires_orientation) accessFlags.push("A 20-minute safety orientation is required before first checkout.");
+        if (tool.deposit > 0) accessFlags.push(`A $${tool.deposit} refundable deposit is held at pickup.`);
+        const accessFlagList = document.querySelector("#tool-access-flags");
+        accessFlagList.replaceChildren(...accessFlags.map((description) => {
+          const item = document.createElement("li");
+          item.textContent = description;
+          return item;
+        }));
+        accessFlagList.classList.toggle("hidden", accessFlags.length === 0);
 
         const badge = document.querySelector("#tool-availability");
         badge.textContent = availability.label;
