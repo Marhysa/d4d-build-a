@@ -362,6 +362,12 @@
   .px-sm {
     padding-inline: var(--spacing-sm);
   }
+  .px-xl {
+    padding-inline: var(--spacing-xl);
+  }
+  .py-lg {
+    padding-block: var(--spacing-lg);
+  }
   .py-md {
     padding-block: var(--spacing-md);
   }
