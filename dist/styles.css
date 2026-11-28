@@ -368,9 +368,6 @@
   .py-lg {
     padding-block: var(--spacing-lg);
   }
-  .py-md {
-    padding-block: var(--spacing-md);
-  }
   .py-sm {
     padding-block: var(--spacing-sm);
   }
@@ -469,6 +466,9 @@
     }
     .hover\:bg-accent-hover:hover {
       background-color: var(--color-accent-hover);
+    }
+    .hover\:text-accent-hover:hover {
+      color: var(--color-accent-hover);
     }
     .hover\:underline:hover {
       text-decoration-line: underline;
