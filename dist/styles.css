@@ -258,6 +258,9 @@
   .h-\[386px\] {
     height: 386px;
   }
+  .h-auto {
+    height: auto;
+  }
   .min-h-0 {
     min-height: 0px;
   }
@@ -311,6 +314,12 @@
   }
   .gap-xs {
     gap: var(--spacing-xs);
+  }
+  .gap-x-md {
+    column-gap: var(--spacing-md);
+  }
+  .gap-y-md {
+    row-gap: var(--spacing-md);
   }
   .self-start {
     align-self: flex-start;
@@ -373,9 +382,6 @@
   }
   .py-lg {
     padding-block: var(--spacing-lg);
-  }
-  .py-md {
-    padding-block: var(--spacing-md);
   }
   .py-sm {
     padding-block: var(--spacing-sm);
