@@ -71,9 +71,9 @@
         document.querySelector("#tool-summary").textContent = tool.summary;
 
         const accessFlags = [];
-        if (tool.members_only) accessFlags.push("Sixth Ward membership is required to borrow this tool.");
-        if (tool.requires_orientation) accessFlags.push("A 20-minute safety orientation is required before first checkout.");
-        if (tool.deposit > 0) accessFlags.push(`A $${tool.deposit} refundable deposit is held at pickup.`);
+        if (tool.members_only) accessFlags.push("Members only: Sixth Ward membership is required to borrow this tool.");
+        if (tool.requires_orientation) accessFlags.push("Requires orientation: A 20-minute safety orientation is required before first checkout.");
+        if (tool.deposit > 0) accessFlags.push(`Deposit: A $${tool.deposit} refundable deposit is held at pickup.`);
         const accessFlagList = document.querySelector("#tool-access-flags");
         accessFlagList.replaceChildren(...accessFlags.map((description) => {
           const item = document.createElement("li");
