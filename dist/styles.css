@@ -439,6 +439,12 @@
   .py-xs {
     padding-block: var(--spacing-xs);
   }
+  .pt-\[50px\] {
+    padding-top: 50px;
+  }
+  .pb-xl {
+    padding-bottom: var(--spacing-xl);
+  }
   .text-center {
     text-align: center;
   }
