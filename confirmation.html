@@ -10,6 +10,82 @@
   <link rel="stylesheet" href="dist/styles.css">
 </head>
 <body class="min-h-screen bg-surface font-body text-ink antialiased">
-  <!-- Screen 3: Hold confirmation. Build this screen against SPEC.md. -->
+  <header class="border-b border-border bg-surface-raised">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-md py-md">
+      <a class="font-display text-lg font-semibold text-ink" href="index.html">Sixth Ward Tool Library</a>
+      <a class="text-base font-medium text-accent underline-offset-4 hover:text-accent-hover hover:underline" href="index.html">Catalog</a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-md py-xl">
+    <p id="confirmation-error" class="hidden text-base text-status-repair" role="alert"></p>
+    <article id="confirmation-content" class="mx-auto hidden max-w-2xl rounded-card border border-border bg-surface-raised p-lg lg:p-xl" aria-labelledby="confirmation-heading">
+      <p class="mb-sm text-sm font-medium text-accent">Sixth Ward Tool Library</p>
+      <h1 id="confirmation-heading" class="mb-md font-display text-xl font-semibold text-ink">Hold confirmation</h1>
+      <div class="mb-lg flex flex-wrap items-center gap-md">
+        <h2 id="confirmation-tool-name" class="font-display text-lg font-semibold text-ink"></h2>
+        <span id="confirmation-availability" class="rounded-full px-sm py-xs text-xs font-medium"></span>
+      </div>
+      <p class="mb-lg text-base text-ink">Pickup window: within 3 days.</p>
+      <section aria-labelledby="bring-heading">
+        <h3 id="bring-heading" class="mb-sm text-base font-semibold text-ink">What to bring</h3>
+        <ul id="bring-list" class="mb-lg space-y-sm text-sm text-ink-muted"></ul>
+      </section>
+      <a class="inline-flex rounded-sm bg-accent px-md py-sm text-base font-medium text-accent-ink transition-colors hover:bg-accent-hover" href="index.html">Back to catalog</a>
+    </article>
+  </main>
+
+  <script>
+    const availabilityDetails = {
+      available: { label: "Available", classes: "bg-status-available-bg text-status-available" },
+      checked_out: { label: "Checked out", classes: "bg-status-out-bg text-status-out" },
+      repair: { label: "Out for repair", classes: "bg-status-repair-bg text-status-repair" }
+    };
+
+    async function renderConfirmation() {
+      const error = document.querySelector("#confirmation-error");
+      const content = document.querySelector("#confirmation-content");
+      const toolId = new URLSearchParams(window.location.search).get("id");
+
+      try {
+        const response = await fetch("data/tools.json");
+        if (!response.ok) throw new Error("Tool data could not be loaded");
+        const data = await response.json();
+        const tool = data.tools.find((item) => item.id === toolId && item.availability !== "retired");
+        if (!tool) throw new Error("This tool could not be found.");
+
+        document.title = `Hold confirmation | ${tool.name}`;
+        document.querySelector("#confirmation-tool-name").textContent = tool.name;
+
+        const availability = availabilityDetails[tool.availability];
+        if (availability) {
+          const badge = document.querySelector("#confirmation-availability");
+          badge.textContent = availability.label;
+          badge.classList.add(...availability.classes.split(" "));
+        } else {
+          document.querySelector("#confirmation-availability").classList.add("hidden");
+        }
+
+        const items = [];
+        if (tool.members_only) items.push("Membership card");
+        if (tool.requires_orientation) items.push("Complete the required safety orientation");
+        if (tool.deposit > 0) items.push(`$${tool.deposit} refundable deposit`);
+        if (items.length === 0) items.push("No additional items required");
+
+        const list = document.querySelector("#bring-list");
+        list.replaceChildren(...items.map((text) => {
+          const item = document.createElement("li");
+          item.textContent = text;
+          return item;
+        }));
+        content.classList.remove("hidden");
+      } catch (reason) {
+        error.textContent = reason.message || "The confirmation could not be loaded.";
+        error.classList.remove("hidden");
+      }
+    }
+
+    renderConfirmation();
+  </script>
 </body>
 </html>
