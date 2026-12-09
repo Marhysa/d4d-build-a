@@ -46,6 +46,8 @@
     --color-status-out-bg: #f7efe0;
     --color-status-repair: #8b2f2f;
     --color-status-repair-bg: #f7e9e9;
+    --color-status-hold: #2d4b8a;
+    --color-status-hold-bg: #e8edf7;
     --spacing-xs: 4px;
     --spacing-sm: 8px;
     --spacing-md: 16px;
@@ -394,6 +396,9 @@
   .bg-status-available-bg {
     background-color: var(--color-status-available-bg);
   }
+  .bg-status-hold-bg {
+    background-color: var(--color-status-hold-bg);
+  }
   .bg-status-out-bg {
     background-color: var(--color-status-out-bg);
   }
@@ -500,6 +505,9 @@
   }
   .text-status-available {
     color: var(--color-status-available);
+  }
+  .text-status-hold {
+    color: var(--color-status-hold);
   }
   .text-status-out {
     color: var(--color-status-out);
