@@ -549,6 +549,9 @@
     .hover\:text-accent-hover:hover {
       color: var(--color-accent-hover);
     }
+    .hover\:text-accent-ink:hover {
+      color: var(--color-accent-ink);
+    }
     .hover\:underline:hover {
       text-decoration-line: underline;
     }
