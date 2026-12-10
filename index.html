@@ -125,7 +125,7 @@
             const dueDate = new Date(year, month - 1, day);
             availabilityTimeframe.textContent = `Due back ${dueDate.toLocaleDateString("en-US", { month: "long", day: "numeric" })}`;
           } else if (tool.availability === "repair") {
-            availabilityTimeframe.textContent = "Currently unavailable";
+            availabilityTimeframe.textContent = "This tool is out for repair.";
           } else {
             const accessFlags = [];
             if (tool.members_only) accessFlags.push("Members only");
