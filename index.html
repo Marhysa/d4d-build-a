@@ -130,7 +130,10 @@
             const accessFlags = [];
             if (tool.members_only) accessFlags.push("Members only");
             if (tool.requires_orientation) accessFlags.push("Orientation required");
-            if (tool.id !== "extension-ladder" && tool.deposit > 0) accessFlags.push(`Deposit $${tool.deposit}`);
+            if (tool.id !== "extension-ladder" && tool.deposit > 0) {
+              const depositText = tool.id === "cordless-drill" ? `Deposit $${tool.deposit} held at pickup` : `Deposit $${tool.deposit}`;
+              accessFlags.push(depositText);
+            }
             availabilityTimeframe.textContent = accessFlags.length ? accessFlags.join(". ") : "No deposit";
           }
 
